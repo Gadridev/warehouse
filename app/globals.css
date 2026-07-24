@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+/* ============================================================
+   WarehouseOS design tokens — Loading Dock Terminal system
+   ============================================================ */
+:root {
+  /* Surfaces */
+  --wh-graphite-950: #14171a;
+  --wh-steel-900: #1c2024;
+  --wh-steel-850: #21262b;
+  --wh-steel-800: #262c32;
+  --wh-steel-700: #363e45;
+  --wh-steel-600: #4a545c;
+
+  /* Text */
+  --wh-paper-50: #edeeec;
+  --wh-concrete-300: #aab1b6;
+  --wh-concrete-500: #7c858c;
+
+  /* Accents */
+  --wh-hazard-500: #f5a623;
+  --wh-hazard-400: #ffbb47;
+  --wh-signal-500: #4c8dff;
+  --wh-signal-400: #79aaff;
+  --wh-caution-500: #e5484d;
+  --wh-caution-400: #ff6b6f;
+  --wh-go-500: #34b27b;
+  --wh-go-400: #4fd398;
+}
+
+@theme inline {
+  --color-graphite-950: var(--wh-graphite-950);
+  --color-steel-900: var(--wh-steel-900);
+  --color-steel-850: var(--wh-steel-850);
+  --color-steel-800: var(--wh-steel-800);
+  --color-steel-700: var(--wh-steel-700);
+  --color-steel-600: var(--wh-steel-600);
+
+  --color-paper-50: var(--wh-paper-50);
+  --color-concrete-300: var(--wh-concrete-300);
+  --color-concrete-500: var(--wh-concrete-500);
+
+  --color-hazard-500: var(--wh-hazard-500);
+  --color-hazard-400: var(--wh-hazard-400);
+  --color-signal-500: var(--wh-signal-500);
+  --color-signal-400: var(--wh-signal-400);
+  --color-caution-500: var(--wh-caution-500);
+  --color-caution-400: var(--wh-caution-400);
+  --color-go-500: var(--wh-go-500);
+  --color-go-400: var(--wh-go-400);
+
+  --font-display: var(--font-oswald);
+  --font-body: var(--font-inter);
+  --font-mono: var(--font-plex-mono);
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--wh-graphite-950);
+  color: var(--wh-paper-50);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  background-image:
+    linear-gradient(rgba(237, 238, 236, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(237, 238, 236, 0.028) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: -1px -1px;
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--wh-hazard-500);
+  outline-offset: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Stenciled uppercase label style used across forms */
+.wh-label {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--wh-concrete-300);
+}
+
+/* Repeating barcode stripe decoration */
+.wh-barcode {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--wh-concrete-300) 0px,
+    var(--wh-concrete-300) 2px,
+    transparent 2px,
+    transparent 5px,
+    var(--wh-concrete-300) 5px,
+    var(--wh-concrete-300) 8px,
+    transparent 8px,
+    transparent 11px,
+    var(--wh-concrete-300) 11px,
+    var(--wh-concrete-300) 12px,
+    transparent 12px,
+    transparent 16px
+  );
+  opacity: 0.55;
+}
+
+/* Dashed tear-off perforation edge */
+.wh-perforation {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--wh-steel-600) 0,
+    var(--wh-steel-600) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  height: 1px;
+}
