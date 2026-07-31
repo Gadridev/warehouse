@@ -36,9 +36,6 @@ const UserSchema = new Schema<IUser>(
   { timestamps: true },
 );
 
-// Hash the password before saving, only if it was set/changed.
-// Mongoose 9's "save" middleware is promise-based (no `next` callback):
-// just return once done, or throw/reject to abort the save.
 UserSchema.pre("save", async function () {
   if (!this.isModified("password")) return;
 

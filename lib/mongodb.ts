@@ -18,7 +18,6 @@ declare global {
   // eslint-disable-next-line no-var
   var _mongooseCache: MongooseCache | undefined;
 }
-
 const cached: MongooseCache = global._mongooseCache ?? { conn: null, promise: null };
 global._mongooseCache = cached;
 
@@ -39,7 +38,6 @@ export async function dbConnect(): Promise<typeof mongoose> {
     cached.promise = null;
     throw err;
   }
-
   return cached.conn;
 }
 
