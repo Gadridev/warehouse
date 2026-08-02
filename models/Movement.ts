@@ -10,13 +10,13 @@ const stockMovementSchema = new Schema(
     productId: {
       type: Schema.Types.ObjectId,
       ref: "Product",
-      required: true,
     },
     type: {
       type: String,
       enum: Object.values(StockMovementType),
       required: true,
     },
+    
     quantity: {
       type: Number,
       required: true,

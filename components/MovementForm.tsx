@@ -19,7 +19,7 @@ interface MovementFormProps {
 
 export function MovementForm({ products }: MovementFormProps) {
   const router = useRouter();
-
+  console.log(products)
   const [productId, setProductId] = useState(products[0]?._id ?? "");
   const [type, setType] = useState<"IN" | "OUT">("IN");
   const [quantity, setQuantity] = useState("");
@@ -53,6 +53,7 @@ export function MovementForm({ products }: MovementFormProps) {
     }
 
     setIsSubmitting(true);
+    console.log(productId)
 
     try {
       const res = await fetch("/api/movements", {
@@ -60,9 +61,10 @@ export function MovementForm({ products }: MovementFormProps) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ productId, type, quantity, note }),
       });
+      
 
       const data = await res.json();
-
+      console.log(data);
       if (!res.ok) {
         setErrorMessage(data.error || "Une erreur est survenue.");
         return;
